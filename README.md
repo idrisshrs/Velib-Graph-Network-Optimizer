@@ -1,33 +1,50 @@
-# SAE 2.02 : Optimisation du Réseau Vélib' (Théorie des Graphes)
+# SAE 2.02 - Optimisation du réseau Vélib' avec la théorie des graphes
 
-## Présentation du Projet
-Ce projet, réalisé dans le cadre du module "Exploration Algorithmique", a pour but de résoudre une problématique d'optimisation de réseau en utilisant des données réelles (Open Data Paris).
+## Présentation
 
-L'objectif est de modéliser le réseau des stations Vélib' sous forme de graphe pour proposer un plan de raccordement optimal (minimisation des coûts de câblage) tout en garantissant la connectivité de l'ensemble.
+Projet académique réalisé dans le cadre du BUT Informatique à partir de données Open Data Paris.
 
-## Concepts Algorithmiques
-Le projet repose sur l'implémentation de structures de données avancées et d'algorithmes de recherche opérationnelle :
+L'objectif est de modéliser un ensemble de stations Vélib' sous forme de graphe puis d'étudier un raccordement minimisant la distance totale tout en conservant la connectivité du réseau.
 
-1.  **Modélisation Spatiale (Triangulation de Delaunay) :**
-    Construction d'un graphe de proximité pour définir les liaisons possibles entre les stations sans croisement inutile, créant ainsi une structure triangulaire optimisée.
+Ce dépôt contient le code et les données utilisés pour le projet. Il s'agit d'un travail académique et non d'un système exploité par Vélib' ou la Ville de Paris.
 
-2.  **Arbre Couvrant de Poids Minimum (ACPM) :**
-    Application de l'algorithme de **Kruskal** pour identifier le sous-ensemble d'arêtes qui connecte toutes les stations avec la distance totale la plus faible possible.
+## Concepts étudiés
 
-3.  **Structures de Données :**
-    Utilisation de listes d'adjacence pour une gestion efficace de la mémoire et des temps de traitement du graphe.
+- modélisation d'un réseau sous forme de graphe ;
+- triangulation de Delaunay pour construire un graphe de proximité ;
+- arbre couvrant de poids minimum ;
+- algorithme de Kruskal ;
+- traitement de données géolocalisées ;
+- visualisation cartographique.
 
-## Stack Technique
-* **Langage :** Python 3
-* **Visualisation :** Librairie Folium (Cartographie interactive des résultats)
-* **Format de Données :** JSON (Parsing de données géolocalisées)
-* **Mathématiques :** Calcul de distances géodésiques et géométrie algorithmique
+## Stack
 
-## Fonctionnalités de l'Application
-* Importation et nettoyage des données brutes des stations Vélib'.
-* Génération du graphe des connexions possibles via Delaunay.
-* Calcul de l'arbre couvrant minimum (Optimisation).
-* Export des résultats sous forme de carte HTML interactive permettant de visualiser le réseau final.
+```text
+Python 3
+JSON
+Folium
+Algorithmes de graphes
+Données géolocalisées
+```
 
----
-*Projet académique démontrant la capacité à appliquer des concepts mathématiques complexes à des problèmes d'ingénierie réels.*
+## Contenu du dépôt
+
+```text
+Projet_graphe-main/
+  Code/
+    graphe.py
+    test.py
+    map.html
+  station_information.json
+```
+
+## Fonctionnalités
+
+- lecture de données de stations Vélib' ;
+- construction et manipulation du graphe ;
+- calcul d'une solution de connexion par arbre couvrant ;
+- génération d'une visualisation cartographique HTML.
+
+## Positionnement
+
+Ce projet est conservé dans mon portfolio pour illustrer ma pratique de Python, des structures de données et des algorithmes appliqués à un jeu de données réel.
