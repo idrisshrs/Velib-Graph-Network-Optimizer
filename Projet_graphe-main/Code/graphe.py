@@ -120,13 +120,6 @@ class graphe:
       for i in self._graphe[S]:
         print(i[0])
 
-  def DonneDegre(self, S):
-    if S in self._graphe:
-      x = 0
-      for _ in self._graphe[S]:
-        x += 1
-    return x
-
 
 # G = graphe()
 # G.ajouter_sommet("A")

@@ -11,7 +11,8 @@ def ouvrir(chemin):
         arr = np.array(df_JSON)
         return arr
 
-lien = "C:/Users/but-info/OneDrive - UPEC/Documents/Cours BUT1/semestre2/SAE2/station_information.json"
+import os
+lien = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "station_information.json")
 fichier = ouvrir(lien)
 # nb de stations -> 1471
 
