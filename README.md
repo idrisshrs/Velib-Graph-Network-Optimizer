@@ -61,3 +61,12 @@ cd Code
 ```
 
 Le script `test.py` calcule l'indice de répartition des 1471 stations et écrit `map.html` dans le dossier courant. L'algorithme d'arbre couvrant implémenté dans `graphe.py` est celui de Jarník-Prim (`Jarnik_Prim`) ; il est vérifié par `tests/test_graphe.py` mais n'est pas appelé par `test.py`.
+
+## Démonstration de l'arbre couvrant minimal
+
+```text
+cd Projet_graphe-main\Code
+..\.venv\Scripts\python demo_acm.py
+```
+
+Le script construit le graphe de Delaunay des 1471 stations, pondère les arêtes par la distance en kilomètres (haversine), calcule l'arbre avec `Jarnik_Prim`, le compare à celui de SciPy (poids total de 482,682 km, écart inférieur à 1e-12 km sur ce jeu de données) puis écrit la carte `map_acm.html`. Le sujet de la SAÉ cite Kruskal et Prim parmi les algorithmes possibles ; le dépôt implémente Jarník-Prim.
