@@ -62,3 +62,7 @@ Python 3, SciPy (triangulation de Delaunay), pandas et NumPy (lecture et traitem
 ## Données
 
 Le fichier `station_information.json` est un extrait de la liste des stations Vélib' publiée en Open Data (format GBFS) : identifiant, nom, latitude, longitude et capacité (renseignée à 0 pour la plupart des stations). Il date de mars 2025 et n'est pas mis à jour.
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).
