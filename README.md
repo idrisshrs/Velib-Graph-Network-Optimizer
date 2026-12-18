@@ -1,50 +1,64 @@
-# SAE 2.02 - Optimisation du réseau Vélib' avec la théorie des graphes
+# Réseau Vélib' et théorie des graphes (SAE 2.02)
 
-## Présentation
+Projet académique de BUT Informatique (SAE 2.02, semestre 2). Il applique des notions de théorie des graphes à un jeu de données réel : la liste des stations Vélib' de Paris et de sa proche banlieue (données Open Data, 1471 stations, avec leurs coordonnées GPS).
 
-Projet académique réalisé dans le cadre du BUT Informatique à partir de données Open Data Paris.
+Il s'agit d'un exercice pédagogique. Ce n'est pas un outil utilisé par Vélib' ni par la Ville de Paris.
 
-L'objectif est de modéliser un ensemble de stations Vélib' sous forme de graphe puis d'étudier un raccordement minimisant la distance totale tout en conservant la connectivité du réseau.
+## Ce que fait le code
 
-Ce dépôt contient le code et les données utilisés pour le projet. Il s'agit d'un travail académique et non d'un système exploité par Vélib' ou la Ville de Paris.
+- **Structure de graphe** (`Code/graphe.py`) : classe `graphe` en liste d'adjacence pondérée, écrite à la main, avec une pile pour le parcours en profondeur, l'ordre, le degré, la matrice d'adjacence et l'algorithme de Jarník-Prim pour l'arbre couvrant de poids minimum.
+- **Graphe de proximité** (`Code/test.py`) : lecture du fichier JSON des stations, triangulation de Delaunay des positions avec SciPy, puis construction d'un graphe dont les sommets sont les stations et les arêtes les côtés des triangles (toutes de poids 1).
+- **Indice de répartition** : pour chaque station, un indice calculé à partir de son degré dans le graphe, comparé à la valeur de référence 6 (le degré moyen d'une triangulation plane est proche de 6). Le terme lié à la capacité est prévu dans la formule mais neutralisé (`alpha = 1`).
+- **Visualisation** : carte HTML interactive générée avec Folium (stations et triangulation), enregistrée dans `Code/map.html`.
 
-## Concepts étudiés
+## Périmètre
 
-- modélisation d'un réseau sous forme de graphe ;
-- triangulation de Delaunay pour construire un graphe de proximité ;
-- arbre couvrant de poids minimum ;
-- algorithme de Kruskal ;
-- traitement de données géolocalisées ;
-- visualisation cartographique.
+- L'algorithme de Jarník-Prim est implémenté dans `graphe.py` (des exemples sur petits graphes y sont laissés en commentaire), mais `test.py` ne l'applique pas au graphe des stations : les arêtes y ont toutes le même poids et la carte affiche la triangulation, pas un arbre couvrant.
+- Les stations ne sont pas reliées par une distance réelle : le poids des arêtes est fixé à 1.
+- Dans l'instantané, la capacité vaut 0 pour 1366 stations sur 1471 : elle est donc peu exploitable, ce qui explique en partie que son terme soit neutralisé dans l'indice.
 
-## Stack
-
-```text
-Python 3
-JSON
-Folium
-Algorithmes de graphes
-Données géolocalisées
-```
-
-## Contenu du dépôt
+## Structure du dépôt
 
 ```text
 Projet_graphe-main/
+  station_information.json   instantané des stations (mars 2025)
   Code/
-    graphe.py
-    test.py
-    map.html
-  station_information.json
+    graphe.py                classe graphe, pile, parcours, Jarník-Prim
+    test.py                  Delaunay, graphe de proximité, indice, carte
+    map.html                 carte générée (environ 2 Mo)
 ```
 
-## Fonctionnalités
+## Lancer le projet
 
-- lecture de données de stations Vélib' ;
-- construction et manipulation du graphe ;
-- calcul d'une solution de connexion par arbre couvrant ;
-- génération d'une visualisation cartographique HTML.
+Prérequis : Python 3 et les dépendances de `requirements.txt`.
 
-## Positionnement
+```bash
+pip install -r requirements.txt
+cd Projet_graphe-main/Code
+python test.py
+```
 
-Ce projet est conservé dans mon portfolio pour illustrer ma pratique de Python, des structures de données et des algorithmes appliqués à un jeu de données réel.
+Le script affiche l'indice de répartition de chaque station et régénère `map.html`, à ouvrir dans un navigateur (les bibliothèques Leaflet et Bootstrap de la carte sont chargées depuis des CDN, une connexion internet est donc nécessaire pour l'affichage). Exécution vérifiée avec Python 3.11.
+
+Pour essayer Jarník-Prim sur un petit graphe :
+
+```python
+from graphe import graphe
+
+g = graphe()
+for s in "ABCD":
+    g.ajouter_sommet(s)
+g.ajouter_arete("A", "B", 2)
+g.ajouter_arete("B", "C", 1)
+g.ajouter_arete("C", "D", 5)
+g.ajouter_arete("A", "D", 9)
+print(g.Jarnik_Prim("A"))   # sommets, arêtes retenues, poids total (8)
+```
+
+## Technologies
+
+Python 3, SciPy (triangulation de Delaunay), pandas et NumPy (lecture et traitement des données), Matplotlib, Folium (carte).
+
+## Données
+
+Le fichier `station_information.json` est un extrait de la liste des stations Vélib' publiée en Open Data (format GBFS) : identifiant, nom, latitude, longitude et capacité (renseignée à 0 pour la plupart des stations). Il date de mars 2025 et n'est pas mis à jour.
