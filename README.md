@@ -4,6 +4,31 @@ Projet académique de BUT Informatique (SAE 2.02, semestre 2). Il applique des n
 
 Il s'agit d'un exercice pédagogique. Ce n'est pas un outil utilisé par Vélib' ni par la Ville de Paris.
 
+![Carte générée par le script : les stations et leur triangulation](docs/capture-carte.png)
+
+## Essayer l'API en trois commandes
+
+Le dossier `demo-api/` expose le graphe en HTTP avec FastAPI : chercher une station, voir ses voisines, et relier les stations proches avec l'algorithme de Jarník-Prim de `graphe.py`, pondéré cette fois par la distance réelle.
+
+```bash
+pip install -r demo-api/requirements.txt
+cd demo-api
+uvicorn app:app
+```
+
+Ouvrir `http://127.0.0.1:8000/docs`, choisir un appel, « Try it out », puis « Execute ».
+
+![Réponse réelle de l'API : huit stations autour de Bastille reliées par 1 716 m](docs/capture-api-reponse.png)
+
+| Appel | Réponse |
+|---|---|
+| `GET /stations?q=bastille` | les stations dont le nom contient le texte |
+| `GET /stations/{code}` | la station, son degré et ses voisines avec leur distance |
+| `GET /reseau-minimal?depart={code}&taille=12` | l'arbre couvrant de poids minimal des stations les plus proches |
+| `GET /sante` | l'état du service |
+
+Tests : `pip install pytest httpx`, puis `pytest` dans `demo-api/`. L'API a été ajoutée en décembre 2026, écrite avec un assistant de code à partir de la classe `graphe` de la SAE.
+
 ## Ce que fait le code
 
 - **Structure de graphe** (`Code/graphe.py`) : classe `graphe` en liste d'adjacence pondérée, écrite à la main, avec une pile pour le parcours en profondeur, l'ordre, le degré, la matrice d'adjacence et l'algorithme de Jarník-Prim pour l'arbre couvrant de poids minimum.
