@@ -38,8 +38,8 @@ Tests : `pip install pytest httpx`, puis `pytest` dans `demo-api/`. L'API a ét�
 
 ## Périmètre
 
-- L'algorithme de Jarník-Prim est implémenté dans `graphe.py` (des exemples sur petits graphes y sont laissés en commentaire), mais `test.py` ne l'applique pas au graphe des stations : les arêtes y ont toutes le même poids et la carte affiche la triangulation, pas un arbre couvrant.
-- Les stations ne sont pas reliées par une distance réelle : le poids des arêtes est fixé à 1.
+- L'algorithme de Jarník-Prim est implémenté dans `graphe.py`. `demo-api/` l'applique aux stations proches d'un point ; `test.py`, lui, ne l'applique pas au graphe des stations : les arêtes y ont toutes le même poids et la carte affiche la triangulation, pas un arbre couvrant.
+- Dans `test.py`, les stations ne sont pas reliées par une distance réelle : le poids des arêtes y est fixé à 1. Dans `demo-api/`, les poids sont des distances à vol d'oiseau ; les arêtes du bord de la triangulation peuvent relier des stations éloignées.
 - Dans l'instantané, la capacité vaut 0 pour 1366 stations sur 1471 : elle est donc peu exploitable, ce qui explique en partie que son terme soit neutralisé dans l'indice.
 
 ## Structure du dépôt

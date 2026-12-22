@@ -7,7 +7,7 @@ import sys
 from math import asin, cos, radians, sin, sqrt
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path as Chemin, Query
 from fastapi.responses import RedirectResponse
 
 ICI = Path(__file__).parent
@@ -62,14 +62,14 @@ def chercher(q: str = Query("Bastille", min_length=2, max_length=60), limite: in
 
 
 @app.get("/stations/{code}", summary="Une station et ses voisines dans le graphe")
-def voisines(code: str):
+def voisines(code: str = Chemin(..., examples=["12150"], description="Code d'une station, trouvé avec /stations")):
     station = station_ou_404(code)
     proches = [{**STATIONS[v], "distance_m": distance_m(station, STATIONS[v])} for v in RESEAU.DonneSommetsAdjacents(code)]
     return {**station, "degre": RESEAU.DonneDegre(code), "voisines": sorted(proches, key=lambda s: s["distance_m"])}
 
 
 @app.get("/reseau-minimal", summary="Relier les stations autour d'un point avec le moins de longueur possible")
-def reseau_minimal(depart: str = Query(..., description="Code d'une station, trouvé avec /stations"), taille: int = Query(12, ge=2, le=30)):
+def reseau_minimal(depart: str = Query(..., examples=["12150"], description="Code d'une station, par exemple 12150 (Bastille)"), taille: int = Query(12, ge=2, le=30)):
     """Prend les `taille` stations les plus proches du départ et applique l'algorithme de Jarník-Prim (arbre couvrant de poids minimal)."""
     centre = station_ou_404(depart)
     codes = sorted(STATIONS, key=lambda c: distance_m(centre, STATIONS[c]))[:taille]
